@@ -134,10 +134,14 @@ namespace CSCodeGen
 				template = template.Replace("<%company%>", DefaultValues.CompanyName);
 			if (template.Contains("<%appversion%>"))
 				template = template.Replace("<%appversion%>", DefaultValues.ApplicationVersion);
+			if (template.Contains("<%appversion."))
+				template = ReplaceVersionComponents(template, "appversion", DefaultValues.ApplicationAssemblyVersion);
 			if (template.Contains("<%appname%>"))
 				template = template.Replace("<%appname%>", DefaultValues.ApplicationName);
 			if (template.Contains("<%libraryversion%>"))
 				template = template.Replace("<%libraryversion%>", DefaultValues.LibraryVersion);
+			if (template.Contains("<%libraryversion."))
+				template = ReplaceVersionComponents(template, "libraryversion", DefaultValues.LibraryAssemblyVersion);
 			if (template.Contains("<%libraryname%>"))
 				template = template.Replace("<%libraryname%>", DefaultValues.LibraryName);
 			if (template.Contains("<%copyright%>"))
@@ -307,6 +311,18 @@ namespace CSCodeGen
 					return true;
 			}
 			return false;
+		}
+
+		/// <summary>
+		///   Replaces individual version tags so the template controls their order and separators.
+		/// </summary>
+		private static string ReplaceVersionComponents(string template, string tag, Version version)
+		{
+			string prefix = "<%" + tag + ".";
+			return template.Replace(prefix + "major%>", version?.Major.ToString() ?? string.Empty)
+				.Replace(prefix + "minor%>", version?.Minor.ToString() ?? string.Empty)
+				.Replace(prefix + "build%>", version?.Build.ToString() ?? string.Empty)
+				.Replace(prefix + "revision%>", version?.Revision.ToString() ?? string.Empty);
 		}
 
 		/// <summary>
