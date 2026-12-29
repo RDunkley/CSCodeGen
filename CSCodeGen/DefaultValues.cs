@@ -39,6 +39,11 @@ namespace CSCodeGen
 		public static string ApplicationVersion { get; private set; }
 
 		/// <summary>
+		///   Full application version for template components, or null if there is no entry assembly.
+		/// </summary>
+		internal static Version ApplicationAssemblyVersion { get; }
+
+		/// <summary>
 		///   Name of the Company that will be in the generated code.
 		/// </summary>
 		public static string CompanyName { get; set; }
@@ -96,6 +101,11 @@ namespace CSCodeGen
 		public static string LibraryVersion { get; private set; }
 
 		/// <summary>
+		///   Full library version for template components.
+		/// </summary>
+		internal static Version LibraryAssemblyVersion { get; }
+
+		/// <summary>
 		///   Template for the auto-generated code license.
 		/// </summary>
 		/// <remarks>This line is wrapped if needed.</remarks>
@@ -131,21 +141,15 @@ namespace CSCodeGen
 		/// </summary>
 		static DefaultValues()
 		{
-			Assembly entry = Assembly.GetEntryAssembly();
-			if(entry == null)
-			{
-				ApplicationName = string.Empty;
-				ApplicationVersion = string.Empty;
-			}
-			else
-			{
-				ApplicationName = entry.GetName().Name;
-				ApplicationVersion = entry.GetName().Version.ToString(3);
-			}
+			AssemblyName entry = Assembly.GetEntryAssembly()?.GetName();
+			ApplicationName = entry?.Name ?? string.Empty;
+			ApplicationAssemblyVersion = entry?.Version;
+			ApplicationVersion = ApplicationAssemblyVersion?.ToString(3) ?? string.Empty;
 
 			AssemblyName library = Assembly.GetExecutingAssembly().GetName();
 			LibraryName = library.Name;
-			LibraryVersion = library.Version.ToString(3);
+			LibraryAssemblyVersion = library.Version;
+			LibraryVersion = LibraryAssemblyVersion.ToString(3);
 
 			CompanyName = "Specify your company name here by setting CSCodeGen.DefaultValues.CompanyName property";
 			Developer = Environment.UserName;

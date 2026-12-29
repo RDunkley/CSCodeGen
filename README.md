@@ -32,6 +32,10 @@ Well-structured referenced above means that the code is documented and organized
 	<%filename%> - Replaced with the file name being generated.
 	<%description%> - Replaced with a description of the file being generated.
 
+	`<%appversion%>` and `<%libraryversion%>` include the major, minor and build numbers. To choose individual parts, append `.major`, `.minor`, `.build` or `.revision` to either tag name. Write the separators directly in the template.
+
+	For example, with application version `2.3.4.5` and library version `1.0.0.32`, the template `v<%appversion.major%>.<%appversion.minor%> (library r<%libraryversion.revision%>)` produces `v2.3 (library r32)`.
+
 6. Can specify the number of spaces in the indentation for the files. This is set using DefaultValues.TabSize.
 
 7. Can specify whether tabs or spaces should be used for indentation. This is set using DefaultValues.UseTabs.
